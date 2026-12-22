@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'farmer_ledger.dart';
 import 'land_calculator.dart';
 import 'crop_manager.dart';
+import 'crop_profit.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -130,6 +131,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Crop Manager') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const CropManagerPage()),
+                      );
+                    } else if (tool['name'] == 'Crop Profit') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const CropProfitPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
