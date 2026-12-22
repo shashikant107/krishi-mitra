@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'farmer_name_input.dart';
 
 class FarmerLedgerPage extends StatefulWidget {
   const FarmerLedgerPage({super.key});
@@ -85,10 +86,9 @@ class _FarmerLedgerPageState extends State<FarmerLedgerPage> {
                 children: [
                   const Text('New ledger entry', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 16),
-                  TextField(
+                  FarmerNameInput(
                     controller: _nameController,
-                    textCapitalization: TextCapitalization.words,
-                    decoration: const InputDecoration(labelText: 'Farmer name', prefixIcon: Icon(Icons.person_outline), border: OutlineInputBorder()),
+                    labelText: 'Farmer name',
                   ),
                   const SizedBox(height: 12),
                   TextField(
