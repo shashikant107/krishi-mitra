@@ -8,6 +8,7 @@ import 'crop_manager.dart';
 import 'crop_profit.dart';
 import 'weather_page.dart';
 import 'market_prices.dart';
+import 'work_history.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -145,6 +146,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Market Prices') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const MarketPricesPage()),
+                      );
+                    } else if (tool['name'] == 'Work History') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const WorkHistoryPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
