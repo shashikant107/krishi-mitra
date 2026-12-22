@@ -10,6 +10,7 @@ import 'weather_page.dart';
 import 'market_prices.dart';
 import 'work_history.dart';
 import 'farmer_profiles.dart';
+import 'farmer_name_input.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -322,14 +323,10 @@ class _TractorCalculatorPageState extends State<TractorCalculatorPage> {
                   children: [
                     const Text('New tractor work', style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 14),
-                    TextFormField(
+                    FarmerNameInput(
                       controller: _farmerController,
-                      textCapitalization: TextCapitalization.words,
-                      decoration: const InputDecoration(
-                        labelText: 'Farmer name',
-                        prefixIcon: Icon(Icons.person_outline),
-                        border: OutlineInputBorder(),
-                      ),
+                      labelText: 'Farmer name',
+                      isFormField: true,
                       validator: (value) => value == null || value.trim().isEmpty ? 'Enter farmer name' : null,
                     ),
                     const SizedBox(height: 12),
