@@ -51,6 +51,8 @@ class _MarketPricesPageState extends State<MarketPricesPage> {
         'commodity': _commodity,
         'limit': '1000',
       };
+      final district = _districtController.text.trim();
+      if (district.isNotEmpty) query['district'] = district;
       final uri = Uri.https('api.dharun.dev', '/v1/mandi', query);
       final response = await http.get(uri, headers: {'Accept': 'application/json'})
           .timeout(const Duration(seconds: 20));
@@ -64,12 +66,6 @@ class _MarketPricesPageState extends State<MarketPricesPage> {
           .whereType<Map>()
           .map((row) => Map<String, dynamic>.from(row))
           .toList();
-      final district = _districtController.text.trim().toLowerCase();
-      if (district.isNotEmpty) {
-        parsed = parsed.where((row) =>
-          (row['district']?.toString() ?? '').toLowerCase().contains(district)
-        ).toList();
-      }
       if (!mounted) return;
       setState(() {
         _records = parsed;
