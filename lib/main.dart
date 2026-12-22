@@ -63,7 +63,7 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
-        title: const Row(
+        title: Row(
           children: [
             Icon(Icons.agriculture, size: 29),
             SizedBox(width: 10),
@@ -98,7 +98,7 @@ class HomeScreen extends StatelessWidget {
                 color: const Color(0xFF176B3A),
                 borderRadius: BorderRadius.circular(20),
               ),
-              child: const Column(
+              child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Row(
