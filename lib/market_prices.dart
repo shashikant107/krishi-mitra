@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
@@ -162,7 +163,7 @@ class _MarketPricesPageState extends State<MarketPricesPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Market Prices'),
+        title: Text(tr('Market Prices')),
         backgroundColor: _green,
         foregroundColor: Colors.white,
         actions: [
