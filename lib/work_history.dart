@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class WorkHistoryPage extends StatefulWidget {
@@ -55,8 +56,8 @@ class _WorkHistoryPageState extends State<WorkHistoryPage> {
         title: const Text('Delete work record?'),
         content: Text('Delete the tractor work saved for ${record['farmer'] ?? 'this farmer'}?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Delete'))),
         ],
       ),
     );
@@ -90,7 +91,7 @@ class _WorkHistoryPageState extends State<WorkHistoryPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Work History'),
+        title: Text(tr('Work History')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
       ),
