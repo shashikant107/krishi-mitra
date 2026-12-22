@@ -153,7 +153,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
             child: ListTile(
               leading: const CircleAvatar(child: Icon(Icons.backup_outlined)),
               title: Text(tr('Create backup'), style: const TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: Text(tr('Export farmer profiles, tractor work, ledger, crops and app settings.')),
+              subtitle: Text(tr('Export farmer profiles, land records, tractor work, ledger, crops and app settings.')),
               trailing: const Icon(Icons.chevron_right),
               onTap: _busy ? null : _createBackup,
             ),
@@ -173,7 +173,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
             child: Center(child: CircularProgressIndicator()),
           ),
           const SizedBox(height: 12),
-          Text(tr('Important: Restoring replaces current app records. Keep your backup file private because it may contain farmer names and phone numbers.'), style: const TextStyle(color: Colors.black54, fontSize: 12)),
+          Text(tr('Important: Restoring replaces current app records. Keep your backup file private because it may contain farmer names, phone numbers and land details.'), style: const TextStyle(color: Colors.black54, fontSize: 12)),
         ],
       ),
     );

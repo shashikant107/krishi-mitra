@@ -16,6 +16,7 @@ import 'app_language.dart';
 import 'backup_restore.dart';
 import 'farm_toolkit.dart';
 import 'crop_guidance.dart';
+import 'farmer_land_records.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -60,6 +61,7 @@ class HomeScreen extends StatelessWidget {
     {'name': 'Farmer Reports', 'icon': Icons.assessment, 'color': Color(0xFFE8EFFB)},
     {'name': 'Farm Toolkit', 'icon': Icons.calculate_outlined, 'color': Color(0xFFE5F3E7)},
     {'name': 'Crop Guidance', 'icon': Icons.eco_outlined, 'color': Color(0xFFE5F3E7)},
+    {'name': 'Farmer Land Records', 'icon': Icons.map_outlined, 'color': Color(0xFFE8EFFB)},
   ];
 
   @override
@@ -193,6 +195,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Crop Guidance') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const CropGuidancePage()),
+                      );
+                    } else if (tool['name'] == 'Farmer Land Records') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const FarmerLandRecordsPage()),
                       );
                     } else if (tool['name'] == 'Farm Toolkit') {
                       Navigator.of(context).push(

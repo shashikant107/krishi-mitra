@@ -95,4 +95,27 @@ void main() {
     expect(find.text('Search crop or problem'), findsOneWidget);
   });
 
+
+  testWidgets('Farmer land records can be added', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.ensureVisible(find.text('Farmer Land Records'));
+    await tester.tap(find.text('Farmer Land Records'));
+    await tester.pumpAndSettle();
+    expect(find.text('No land records yet'), findsOneWidget);
+    await tester.tap(find.text('Add land record'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextFormField, 'Survey number *'), '42/3');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Village'), 'Hoskote');
+    await tester.enterText(find.widgetWithText(TextFormField, 'District'), 'Bengaluru Rural');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Area (acres)'), '1');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Area (guntas)'), '20');
+    await tester.enterText(find.widgetWithText(TextFormField, 'Crop grown'), 'Ragi');
+    await tester.tap(find.text('Save land record'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('42/3'), findsOneWidget);
+    expect(find.textContaining('Hoskote'), findsOneWidget);
+    expect(find.text('Ragi'), findsOneWidget);
+  });
+
 }
