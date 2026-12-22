@@ -28,4 +28,24 @@ void main() {
 
     expect(find.text('₹1000.00'), findsOneWidget);
   });
+
+  testWidgets('Farmer ledger saves a due entry', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const KrishiMitraApp());
+
+    await tester.tap(find.text('Farmer Ledger'));
+    await tester.pumpAndSettle();
+    expect(find.text('TOTAL OUTSTANDING'), findsOneWidget);
+
+    await tester.tap(find.text('Add entry'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.widgetWithText(TextField, 'Farmer name'), 'Ramesh');
+    await tester.enterText(find.widgetWithText(TextField, 'Amount (₹)'), '1200');
+    await tester.tap(find.text('Save ledger entry'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ramesh'), findsOneWidget);
+    expect(find.text('₹1200.00'), findsOneWidget);
+  });
+
 }
