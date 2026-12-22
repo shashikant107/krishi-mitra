@@ -76,5 +76,14 @@ void main() {
     expect(find.text('₹40000.00'), findsOneWidget);
     expect(find.text('₹25000.00'), findsOneWidget);
   });
+  testWidgets('Farm Toolkit opens from dashboard', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.ensureVisible(find.text('Farm Toolkit'));
+    await tester.tap(find.text('Farm Toolkit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Seed requirement calculator'), findsOneWidget);
+    expect(find.text('Farm task planner'), findsOneWidget);
+  });
 
 }
