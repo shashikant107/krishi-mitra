@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'farmer_ledger.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -115,6 +116,10 @@ class HomeScreen extends StatelessWidget {
                     if (tool['name'] == 'Tractor Calculator') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const TractorCalculatorPage()),
+                      );
+                    } else if (tool['name'] == 'Farmer Ledger') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const FarmerLedgerPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
