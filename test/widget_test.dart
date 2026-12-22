@@ -58,4 +58,23 @@ void main() {
     expect(find.text('Add your first crop'), findsOneWidget);
   });
 
+  testWidgets('Crop profit calculator calculates estimated profit', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const KrishiMitraApp());
+
+    await tester.ensureVisible(find.text('Crop Profit'));
+    await tester.tap(find.text('Crop Profit'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Crop details'), findsOneWidget);
+    await tester.enterText(find.widgetWithText(TextField, 'Cultivated area'), '2');
+    await tester.enterText(find.widgetWithText(TextField, 'Expected yield per acre'), '1000');
+    await tester.enterText(find.widgetWithText(TextField, 'Expected selling price'), '20');
+    await tester.enterText(find.widgetWithText(TextField, 'Total farming expenses'), '15000');
+    await tester.pump();
+
+    expect(find.text('₹40000.00'), findsOneWidget);
+    expect(find.text('₹25000.00'), findsOneWidget);
+  });
+
 }
