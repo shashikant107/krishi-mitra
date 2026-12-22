@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 import 'package:http/http.dart' as http;
 
 class WeatherPage extends StatefulWidget {
@@ -113,7 +114,7 @@ class _WeatherPageState extends State<WeatherPage> {
     final showRainAlert = rainChance >= 60 || rainAmount >= 2;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Weather & Rain Alerts'),
+        title: Text(tr('Weather & Rain Alerts')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
       ),
