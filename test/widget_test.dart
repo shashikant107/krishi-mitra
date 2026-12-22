@@ -33,6 +33,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const KrishiMitraApp());
 
+    await tester.ensureVisible(find.text('Farmer Ledger'));
     await tester.tap(find.text('Farmer Ledger'));
     await tester.pumpAndSettle();
     expect(find.text('TOTAL OUTSTANDING'), findsOneWidget);
