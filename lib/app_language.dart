@@ -105,7 +105,25 @@ String tr(String english) {
     'Save a tractor job in Tractor Calculator and it will appear here.':'ಟ್ರ್ಯಾಕ್ಟರ್ ಲೆಕ್ಕಾಚಾರದಲ್ಲಿ ಕೆಲಸವನ್ನು ಉಳಿಸಿದರೆ ಅದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.',
     'Choose a farmer':'ರೈತರನ್ನು ಆಯ್ಕೆಮಾಡಿ',
     'Due after subtracting payments':'ಪಾವತಿಗಳನ್ನು ಕಡಿತಗೊಳಿಸಿದ ನಂತರದ ಬಾಕಿ',
-    'No transactions recorded for this farmer yet.':'ಈ ರೈತರಿಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ವಹಿವಾಟು ದಾಖಲಾಗಿಲ್ಲ.'
+    'No transactions recorded for this farmer yet.':'ಈ ರೈತರಿಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ವಹಿವಾಟು ದಾಖಲಾಗಿಲ್ಲ.',
+    'Backup & Restore':'ಬ್ಯಾಕಪ್ ಮತ್ತು ಮರುಸ್ಥಾಪನೆ',
+    'Save backup file':'ಬ್ಯಾಕಪ್ ಫೈಲ್ ಉಳಿಸಿ',
+    'Backup file created successfully.':'ಬ್ಯಾಕಪ್ ಫೈಲ್ ಯಶಸ್ವಿಯಾಗಿ ರಚಿಸಲಾಗಿದೆ.',
+    'Backup failed':'ಬ್ಯಾಕಪ್ ವಿಫಲವಾಗಿದೆ',
+    'Restore backup?':'ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಬೇಕೇ?',
+    'Restoring replaces the app data currently stored on this phone. Create a backup first if you want to keep the current data.':'ಮರುಸ್ಥಾಪಿಸುವುದರಿಂದ ಈ ಫೋನ್‌ನಲ್ಲಿರುವ ಪ್ರಸ್ತುತ ಅಪ್ಲಿಕೇಶನ್ ಡೇಟಾ ಬದಲಾಗುತ್ತದೆ. ಪ್ರಸ್ತುತ ಡೇಟಾವನ್ನು ಉಳಿಸಬೇಕಾದರೆ ಮೊದಲು ಬ್ಯಾಕಪ್ ರಚಿಸಿ.',
+    'Continue':'ಮುಂದುವರಿಸಿ',
+    'This is not a supported Krishi Mitra backup file.':'ಇದು ಬೆಂಬಲಿತ ಕೃಷಿ ಮಿತ್ರ ಬ್ಯಾಕಪ್ ಫೈಲ್ ಅಲ್ಲ.',
+    'Backup restored successfully. Reopen the app to refresh all screens.':'ಬ್ಯಾಕಪ್ ಯಶಸ್ವಿಯಾಗಿ ಮರುಸ್ಥಾಪಿಸಲಾಗಿದೆ. ಎಲ್ಲಾ ಪರದೆಗಳನ್ನು ನವೀಕರಿಸಲು ಅಪ್ಲಿಕೇಶನ್ ಅನ್ನು ಮತ್ತೆ ತೆರೆಯಿರಿ.',
+    'Restore failed':'ಮರುಸ್ಥಾಪನೆ ವಿಫಲವಾಗಿದೆ',
+    'Keep your farming records safe':'ನಿಮ್ಮ ಕೃಷಿ ದಾಖಲೆಗಳನ್ನು ಸುರಕ್ಷಿತವಾಗಿಡಿ',
+    'Save a backup file and keep it in a safe place. You can use it to restore your records on this or another phone.':'ಬ್ಯಾಕಪ್ ಫೈಲ್ ಉಳಿಸಿ ಸುರಕ್ಷಿತ ಸ್ಥಳದಲ್ಲಿ ಇಡಿ. ಇದೇ ಅಥವಾ ಬೇರೆ ಫೋನ್‌ನಲ್ಲಿ ನಿಮ್ಮ ದಾಖಲೆಗಳನ್ನು ಮರುಸ್ಥಾಪಿಸಲು ಇದನ್ನು ಬಳಸಬಹುದು.',
+    'Create backup':'ಬ್ಯಾಕಪ್ ರಚಿಸಿ',
+    'Export farmer profiles, tractor work, ledger, crops and app settings.':'ರೈತರ ವಿವರಗಳು, ಟ್ರ್ಯಾಕ್ಟರ್ ಕೆಲಸ, ಖಾತೆ, ಬೆಳೆಗಳು ಮತ್ತು ಅಪ್ಲಿಕೇಶನ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ರಫ್ತು ಮಾಡಿ.',
+    'Restore backup':'ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ',
+    'Import a Krishi Mitra JSON backup file.':'ಕೃಷಿ ಮಿತ್ರ JSON ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆಮದು ಮಾಡಿ.',
+    'Important: Restoring replaces current app records. Keep your backup file private because it may contain farmer names and phone numbers.':'ಮುಖ್ಯ: ಮರುಸ್ಥಾಪಿಸುವುದರಿಂದ ಪ್ರಸ್ತುತ ದಾಖಲೆಗಳು ಬದಲಾಗುತ್ತವೆ. ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ರೈತರ ಹೆಸರು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆ ಇರಬಹುದು; ಅದನ್ನು ಖಾಸಗಿಯಾಗಿ ಇಡಿ.',
+    'Backup failed':'ಬ್ಯಾಕಪ್ ವಿಫಲವಾಗಿದೆ'
   };
   return kannada[english] ?? english;
 }
