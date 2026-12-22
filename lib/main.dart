@@ -7,6 +7,7 @@ import 'land_calculator.dart';
 import 'crop_manager.dart';
 import 'crop_profit.dart';
 import 'weather_page.dart';
+import 'market_prices.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -140,6 +141,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Weather') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const WeatherPage()),
+                      );
+                    } else if (tool['name'] == 'Market Prices') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const MarketPricesPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
