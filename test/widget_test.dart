@@ -85,4 +85,14 @@ void main() {
     expect(find.text('Seed requirement calculator'), findsOneWidget);
   });
 
+  testWidgets('Crop Guidance opens and shows common crop issues', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.ensureVisible(find.text('Crop Guidance'));
+    await tester.tap(find.text('Crop Guidance'));
+    await tester.pumpAndSettle();
+    expect(find.text('Leaf curl'), findsOneWidget);
+    expect(find.text('Search crop or problem'), findsOneWidget);
+  });
+
 }
