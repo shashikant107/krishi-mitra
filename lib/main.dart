@@ -12,8 +12,11 @@ import 'work_history.dart';
 import 'farmer_profiles.dart';
 import 'farmer_name_input.dart';
 import 'farmer_reports.dart';
+import 'app_language.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await loadAppLanguage();
   runApp(const KrishiMitraApp());
 }
 
@@ -22,7 +25,9 @@ class KrishiMitraApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return ValueListenableBuilder<String>(
+      valueListenable: appLanguage,
+      builder: (context, language, child) => MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'Krishi Mitra',
       theme: ThemeData(
@@ -31,6 +36,7 @@ class KrishiMitraApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF176B3A)),
       ),
       home: const HomeScreen(),
+      ),
     );
   }
 }
@@ -61,14 +67,16 @@ class HomeScreen extends StatelessWidget {
           children: [
             Icon(Icons.agriculture, size: 29),
             SizedBox(width: 10),
-            Text('KRISHI MITRA', style: TextStyle(fontWeight: FontWeight.bold)),
+            Text(tr('KRISHI MITRA'), style: TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
         actions: [
           IconButton(
-            onPressed: () {},
-            icon: const Icon(Icons.notifications_outlined),
+            tooltip: tr('Select Language'),
+            onPressed: () => showLanguagePicker(context),
+            icon: const Icon(Icons.language),
           ),
+          IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_outlined)),
         ],
       ),
       body: SingleChildScrollView(
@@ -81,7 +89,7 @@ class HomeScreen extends StatelessWidget {
               style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 5),
-            const Text('Your smart farming partner', style: TextStyle(color: Colors.black54)),
+            const Text(tr('Your smart farming partner'), style: TextStyle(color: Colors.black54)),
             const SizedBox(height: 20),
             Container(
               width: double.infinity,
@@ -96,18 +104,18 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('TODAY’S WEATHER', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+                      Text(tr('TODAY’S WEATHER'), style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
                       Icon(Icons.wb_sunny, color: Colors.orangeAccent, size: 35),
                     ],
                   ),
                   SizedBox(height: 12),
                   Text('--°C', style: TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.bold)),
-                  Text('Weather updates coming soon', style: TextStyle(color: Colors.white70)),
+                  Text(tr('Weather updates coming soon'), style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
             const SizedBox(height: 25),
-            const Text('Farming Tools', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+            const Text(tr('Farming Tools'), style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
             const SizedBox(height: 14),
             GridView.builder(
               shrinkWrap: true,
@@ -186,7 +194,7 @@ class HomeScreen extends StatelessWidget {
                           child: Icon(tool['icon'], color: const Color(0xFF176B3A)),
                         ),
                         const SizedBox(height: 12),
-                        Text(tool['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                        Text(tr(tool['name'] as String), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -195,7 +203,7 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Center(
-              child: Text('Made for Indian Farmers 🌱', style: TextStyle(color: Colors.black54)),
+              child: Text(tr('Made for Indian Farmers 🌱'), style: TextStyle(color: Colors.black54)),
             ),
           ],
         ),
@@ -286,7 +294,7 @@ class _TractorCalculatorPageState extends State<TractorCalculatorPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Tractor Calculator'),
+        title: Text(tr('Tractor Calculator')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
       ),
