@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'farmer_name_input.dart';
 
@@ -161,8 +162,8 @@ class _FarmerLedgerPageState extends State<FarmerLedgerPage> {
         title: const Text('Delete this entry?'),
         content: Text('Delete the ledger entry for ${entry['name']}?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Delete')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(tr('Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Delete'))),
         ],
       ),
     );
@@ -185,7 +186,7 @@ class _FarmerLedgerPageState extends State<FarmerLedgerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Farmer Ledger'),
+        title: Text(tr('Farmer Ledger')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
       ),
