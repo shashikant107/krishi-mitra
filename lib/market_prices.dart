@@ -129,7 +129,7 @@ class _MarketPricesPageState extends State<MarketPricesPage> {
         } else if (_records.every((row) =>
             (row['arrival_date']?.toString() ?? '') !=
             '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}')) {
-          _error = 'Showing the latest available reports from the last 7 days. Check each market date; these are not necessarily today’s prices.';
+          _error = 'Showing the latest available reports from the last 30 days. Check each market date; these are not necessarily today’s prices.';
         }
       });
     } catch (error) {
