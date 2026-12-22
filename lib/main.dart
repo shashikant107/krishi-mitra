@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -15,9 +18,7 @@ class KrishiMitraApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         scaffoldBackgroundColor: const Color(0xFFF5F8F4),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF176B3A),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF176B3A)),
       ),
       home: const HomeScreen(),
     );
@@ -27,7 +28,7 @@ class KrishiMitraApp extends StatelessWidget {
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  final List<Map<String, dynamic>> tools = const [
+  static const List<Map<String, dynamic>> tools = [
     {'name': 'Tractor Calculator', 'icon': Icons.agriculture, 'color': Color(0xFFE5F3E7)},
     {'name': 'Land Calculator', 'icon': Icons.landscape, 'color': Color(0xFFE8EFFB)},
     {'name': 'Farmer Ledger', 'icon': Icons.people, 'color': Color(0xFFFFF0D9)},
@@ -48,8 +49,7 @@ class HomeScreen extends StatelessWidget {
           children: [
             Icon(Icons.agriculture, size: 29),
             SizedBox(width: 10),
-            Text('KRISHI MITRA',
-                style: TextStyle(fontWeight: FontWeight.bold)),
+            Text('KRISHI MITRA', style: TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
         actions: [
@@ -69,12 +69,8 @@ class HomeScreen extends StatelessWidget {
               style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 5),
-            const Text(
-              'Your smart farming partner',
-              style: TextStyle(color: Colors.black54),
-            ),
+            const Text('Your smart farming partner', style: TextStyle(color: Colors.black54)),
             const SizedBox(height: 20),
-
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(20),
@@ -88,39 +84,24 @@ class HomeScreen extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('TODAY’S WEATHER',
-                          style: TextStyle(
-                              color: Colors.white70,
-                              fontWeight: FontWeight.bold)),
-                      Icon(Icons.wb_sunny,
-                          color: Colors.orangeAccent, size: 35),
+                      Text('TODAY’S WEATHER', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+                      Icon(Icons.wb_sunny, color: Colors.orangeAccent, size: 35),
                     ],
                   ),
                   SizedBox(height: 12),
-                  Text('--°C',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 38,
-                          fontWeight: FontWeight.bold)),
-                  Text('Weather updates coming soon',
-                      style: TextStyle(color: Colors.white70)),
+                  Text('--°C', style: TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.bold)),
+                  Text('Weather updates coming soon', style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
-
             const SizedBox(height: 25),
-            const Text(
-              'Farming Tools',
-              style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold),
-            ),
+            const Text('Farming Tools', style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
             const SizedBox(height: 14),
-
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               itemCount: tools.length,
-              gridDelegate:
-                  const SliverGridDelegateWithFixedCrossAxisCount(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 2,
                 crossAxisSpacing: 12,
                 mainAxisSpacing: 12,
@@ -131,11 +112,15 @@ class HomeScreen extends StatelessWidget {
                 return InkWell(
                   borderRadius: BorderRadius.circular(16),
                   onTap: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('${tool['name']} will be built next!'),
-                      ),
-                    );
+                    if (tool['name'] == 'Tractor Calculator') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const TractorCalculatorPage()),
+                      );
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text('${tool['name']} will be built in a future update.')),
+                      );
+                    }
                   },
                   child: Container(
                     padding: const EdgeInsets.all(16),
@@ -150,17 +135,10 @@ class HomeScreen extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           backgroundColor: tool['color'],
-                          child: Icon(tool['icon'],
-                              color: const Color(0xFF176B3A)),
+                          child: Icon(tool['icon'], color: const Color(0xFF176B3A)),
                         ),
                         const SizedBox(height: 12),
-                        Text(
-                          tool['name'],
-                          style: const TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 14,
-                          ),
-                        ),
+                        Text(tool['name'], style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
                       ],
                     ),
                   ),
@@ -169,13 +147,248 @@ class HomeScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             const Center(
-              child: Text(
-                'Made for Indian Farmers 🌱',
-                style: TextStyle(color: Colors.black54),
-              ),
+              child: Text('Made for Indian Farmers 🌱', style: TextStyle(color: Colors.black54)),
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class TractorCalculatorPage extends StatefulWidget {
+  const TractorCalculatorPage({super.key});
+
+  @override
+  State<TractorCalculatorPage> createState() => _TractorCalculatorPageState();
+}
+
+class _TractorCalculatorPageState extends State<TractorCalculatorPage> {
+  final _formKey = GlobalKey<FormState>();
+  final _farmerController = TextEditingController();
+  final _hoursController = TextEditingController();
+  final _rateController = TextEditingController();
+  List<Map<String, dynamic>> _records = [];
+  bool _loading = true;
+
+  double get _total {
+    final hours = double.tryParse(_hoursController.text) ?? 0;
+    final rate = double.tryParse(_rateController.text) ?? 0;
+    return hours * rate;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _loadRecords();
+    _hoursController.addListener(_refreshTotal);
+    _rateController.addListener(_refreshTotal);
+  }
+
+  void _refreshTotal() {
+    if (mounted) setState(() {});
+  }
+
+  Future<void> _loadRecords() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getString('tractor_work_records') ?? '[]';
+    final decoded = jsonDecode(saved) as List<dynamic>;
+    if (!mounted) return;
+    setState(() {
+      _records = decoded.map((item) => Map<String, dynamic>.from(item as Map)).toList().reversed.toList();
+      _loading = false;
+    });
+  }
+
+  Future<void> _saveRecord() async {
+    if (!_formKey.currentState!.validate()) return;
+    final hours = double.parse(_hoursController.text.trim());
+    final rate = double.parse(_rateController.text.trim());
+    final record = <String, dynamic>{
+      'farmer': _farmerController.text.trim(),
+      'hours': hours,
+      'rate': rate,
+      'total': hours * rate,
+      'date': DateTime.now().toIso8601String(),
+    };
+    final prefs = await SharedPreferences.getInstance();
+    final allRecords = [..._records.reversed, record];
+    await prefs.setString('tractor_work_records', jsonEncode(allRecords));
+    if (!mounted) return;
+    setState(() => _records.insert(0, record));
+    _farmerController.clear();
+    _hoursController.clear();
+    _rateController.clear();
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Tractor work saved successfully!')),
+    );
+  }
+
+  @override
+  void dispose() {
+    _farmerController.dispose();
+    _hoursController.dispose();
+    _rateController.dispose();
+    super.dispose();
+  }
+
+  String _money(dynamic value) => '₹${(value as num).toStringAsFixed(2)}';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Tractor Calculator'),
+        backgroundColor: const Color(0xFF176B3A),
+        foregroundColor: Colors.white,
+      ),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Container(
+            padding: const EdgeInsets.all(18),
+            decoration: BoxDecoration(
+              color: const Color(0xFFE5F3E7),
+              borderRadius: BorderRadius.circular(18),
+            ),
+            child: const Row(
+              children: [
+                Icon(Icons.agriculture, size: 42, color: Color(0xFF176B3A)),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Calculate tractor work charges and save each farmer’s record.',
+                    style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 18),
+          Card(
+            color: Colors.white,
+            elevation: 0,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(18),
+              side: const BorderSide(color: Colors.black12),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Text('New tractor work', style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 14),
+                    TextFormField(
+                      controller: _farmerController,
+                      textCapitalization: TextCapitalization.words,
+                      decoration: const InputDecoration(
+                        labelText: 'Farmer name',
+                        prefixIcon: Icon(Icons.person_outline),
+                        border: OutlineInputBorder(),
+                      ),
+                      validator: (value) => value == null || value.trim().isEmpty ? 'Enter farmer name' : null,
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _hoursController,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: const InputDecoration(
+                        labelText: 'Working hours',
+                        hintText: 'e.g. 2.5',
+                        prefixIcon: Icon(Icons.schedule),
+                        border: OutlineInputBorder(),
+                      ),
+                      validator: (value) {
+                        final number = double.tryParse(value?.trim() ?? '');
+                        return number == null || number <= 0 ? 'Enter valid hours' : null;
+                      },
+                    ),
+                    const SizedBox(height: 12),
+                    TextFormField(
+                      controller: _rateController,
+                      keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                      decoration: const InputDecoration(
+                        labelText: 'Rate per hour (₹)',
+                        prefixIcon: Icon(Icons.currency_rupee),
+                        border: OutlineInputBorder(),
+                      ),
+                      validator: (value) {
+                        final number = double.tryParse(value?.trim() ?? '');
+                        return number == null || number <= 0 ? 'Enter a valid hourly rate' : null;
+                      },
+                    ),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFF176B3A),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Column(
+                        children: [
+                          const Text('TOTAL AMOUNT', style: TextStyle(color: Colors.white70, fontWeight: FontWeight.bold)),
+                          const SizedBox(height: 5),
+                          Text(_money(_total), style: const TextStyle(color: Colors.white, fontSize: 30, fontWeight: FontWeight.bold)),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    FilledButton.icon(
+                      onPressed: _saveRecord,
+                      icon: const Icon(Icons.save_outlined),
+                      label: const Text('Save work record'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFF176B3A),
+                        padding: const EdgeInsets.symmetric(vertical: 15),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              const Text('Saved work history', style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
+              Text('${_records.length} records', style: const TextStyle(color: Colors.black54)),
+            ],
+          ),
+          const SizedBox(height: 10),
+          if (_loading)
+            const Center(child: Padding(padding: EdgeInsets.all(20), child: CircularProgressIndicator()))
+          else if (_records.isEmpty)
+            Container(
+              padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(14)),
+              child: const Center(child: Text('No work records yet. Add your first tractor work above.')),
+            )
+          else
+            ..._records.map((record) {
+              final date = DateTime.tryParse(record['date']?.toString() ?? '');
+              final dateText = date == null
+                  ? ''
+                  : '${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}';
+              return Card(
+                color: Colors.white,
+                elevation: 0,
+                margin: const EdgeInsets.only(bottom: 9),
+                child: ListTile(
+                  leading: const CircleAvatar(
+                    backgroundColor: Color(0xFFE5F3E7),
+                    child: Icon(Icons.agriculture, color: Color(0xFF176B3A)),
+                  ),
+                  title: Text(record['farmer']?.toString() ?? 'Farmer', style: const TextStyle(fontWeight: FontWeight.bold)),
+                  subtitle: Text('${record['hours']} hours × ${_money(record['rate'])} / hour  •  $dateText'),
+                  trailing: Text(_money(record['total']), style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF176B3A))),
+                ),
+              );
+            }),
+        ],
       ),
     );
   }
