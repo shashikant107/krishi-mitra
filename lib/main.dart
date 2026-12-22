@@ -14,6 +14,7 @@ import 'farmer_name_input.dart';
 import 'farmer_reports.dart';
 import 'app_language.dart';
 import 'backup_restore.dart';
+import 'farm_toolkit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -56,6 +57,7 @@ class HomeScreen extends StatelessWidget {
     {'name': 'Market Prices', 'icon': Icons.store, 'color': Color(0xFFFFF0D9)},
     {'name': 'Farmer Profiles', 'icon': Icons.person_search, 'color': Color(0xFFE5F3E7)},
     {'name': 'Farmer Reports', 'icon': Icons.assessment, 'color': Color(0xFFE8EFFB)},
+    {'name': 'Farm Toolkit', 'icon': Icons.calculate_outlined, 'color': Color(0xFFE5F3E7)},
   ];
 
   @override
@@ -179,6 +181,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Farmer Reports') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const FarmerReportsPage()),
+                      );
+                    } else if (tool['name'] == 'Farm Toolkit') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const FarmToolkitPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
