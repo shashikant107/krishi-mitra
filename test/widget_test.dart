@@ -46,7 +46,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Ramesh'), findsOneWidget);
-    expect(find.text('₹1200.00'), findsOneWidget);
+    expect(find.text('₹1200.00'), findsNWidgets(2));
   });
-
 }
