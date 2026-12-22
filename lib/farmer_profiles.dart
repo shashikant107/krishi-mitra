@@ -187,7 +187,7 @@ class _FarmerProfilesPageState extends State<FarmerProfilesPage> {
                                   if (action == 'edit') _showFarmerForm(existing: farmer, index: index);
                                   if (action == 'delete') _deleteFarmer(index);
                                 },
-                                itemBuilder: (_) => const [PopupMenuItem(value: 'edit', child: Text('Edit')), PopupMenuItem(value: 'delete', child: Text(tr('Delete')))],
+                                itemBuilder: (_) => [const PopupMenuItem(value: 'edit', child: Text('Edit')), PopupMenuItem(value: 'delete', child: Text(tr('Delete')))],
                               ),
                             ),
                           );
