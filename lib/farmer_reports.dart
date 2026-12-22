@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FarmerReportsPage extends StatefulWidget {
@@ -99,7 +100,7 @@ class _FarmerReportsPageState extends State<FarmerReportsPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Farmer-wise Reports'),
+        title: Text(tr('Farmer-wise Reports')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
         actions: [IconButton(onPressed: loadData, icon: const Icon(Icons.refresh), tooltip: 'Refresh')],
