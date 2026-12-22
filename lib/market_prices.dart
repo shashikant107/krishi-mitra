@@ -44,42 +44,98 @@ class _MarketPricesPageState extends State<MarketPricesPage> {
     setState(() {
       _loading = true;
       _error = null;
+      _records = [];
     });
     try {
-      final query = <String, String>{
-        'state': _state,
-        'commodity': _commodity,
-        'limit': '1000',
-      };
+      // Agmarknet reports are not uploaded by every mandi on the same day.
+      // Check the latest 7 dates so districts that missed today's upload can
+      // still show their most recent reported price with its actual date.
+      final now = DateTime.now();
       final district = _districtController.text.trim();
-      if (district.isNotEmpty) query['district'] = district;
-      final uri = Uri.https('api.dharun.dev', '/v1/mandi', query);
-      final response = await http.get(uri, headers: {'Accept': 'application/json'})
-          .timeout(const Duration(seconds: 20));
-      if (response.statusCode != 200) {
-        throw Exception('Market price service is unavailable. Please try again.');
+      final requests = List.generate(7, (index) async {
+        final date = now.subtract(Duration(days: index));
+        final dateText = '${date.year.toString().padLeft(4, '0')}-'
+            '${date.month.toString().padLeft(2, '0')}-'
+            '${date.day.toString().padLeft(2, '0')}';
+        final query = <String, String>{
+          'state': _state,
+          'commodity': _commodity,
+          'date': dateText,
+          'limit': '1000',
+        };
+        final uri = Uri.https('api.dharun.dev', '/v1/mandi', query);
+        final response = await http.get(
+          uri,
+          headers: {'Accept': 'application/json'},
+        ).timeout(const Duration(seconds: 15));
+        if (response.statusCode != 200) return <Map<String, dynamic>>[];
+        final decoded = jsonDecode(response.body);
+        final dynamic raw =
+            decoded is Map ? decoded['data'] ?? decoded['records'] : decoded;
+        if (raw is! List) return <Map<String, dynamic>>[];
+        return raw
+            .whereType<Map>()
+            .map((row) => Map<String, dynamic>.from(row))
+            .toList();
+      });
+
+      final batches = await Future.wait(requests);
+      final allRows = batches.expand((batch) => batch).toList();
+
+      String normalise(String value) => value
+          .toLowerCase()
+          .replaceAll(' district', '')
+          .replaceAll(RegExp(r'[^a-z0-9]'), '');
+
+      final wantedDistrict = normalise(district);
+      final filtered = district.isEmpty
+          ? allRows
+          : allRows.where((row) {
+              final actual = normalise(row['district']?.toString() ?? '');
+              if (actual == wantedDistrict) return true;
+              // Agmarknet records may use the older official spelling.
+              return (wantedDistrict == 'mysuru' && actual == 'mysore') ||
+                  (wantedDistrict == 'mysore' && actual == 'mysuru') ||
+                  (wantedDistrict == 'bangaloreurban' && actual == 'bengaluru') ||
+                  (wantedDistrict == 'bengaluru' && actual == 'bangaloreurban');
+            }).toList();
+
+      // Keep one row per market and reporting date, newest dates first.
+      final unique = <String, Map<String, dynamic>>{};
+      for (final row in filtered) {
+        final key = [
+          row['market'] ?? '',
+          row['district'] ?? '',
+          row['commodity'] ?? '',
+          row['arrival_date'] ?? '',
+          row['variety'] ?? '',
+        ].join('|');
+        unique.putIfAbsent(key, () => row);
       }
-      final decoded = jsonDecode(response.body);
-      final dynamic raw = decoded is Map ? decoded['data'] ?? decoded['records'] : decoded;
-      final List<dynamic> rows = raw is List ? raw : [];
-      var parsed = rows
-          .whereType<Map>()
-          .map((row) => Map<String, dynamic>.from(row))
-          .toList();
+      final parsed = unique.values.toList()
+        ..sort((a, b) => (b['arrival_date']?.toString() ?? '')
+            .compareTo(a['arrival_date']?.toString() ?? ''));
+
       if (!mounted) return;
       setState(() {
-        _records = parsed;
+        _records = parsed.take(150).toList();
         _lastUpdated = DateTime.now();
         _loading = false;
-        if (parsed.isEmpty) {
-          _error = 'No price records found for this selection. Try another crop or leave the district blank.';
+        if (_records.isEmpty) {
+          _error = district.isEmpty
+              ? 'No market reports were found for this crop in the last 7 days. Try another crop.'
+              : 'No reports found for $district in the last 7 days. Try the district spelling used by the mandi, or clear the district field.';
+        } else if (_records.every((row) =>
+            (row['arrival_date']?.toString() ?? '') !=
+            '${now.year.toString().padLeft(4, '0')}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}')) {
+          _error = 'Showing the latest available reports from the last 7 days. Check each market date; these are not necessarily today’s prices.';
         }
       });
     } catch (error) {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = error.toString().replaceFirst('Exception: ', '');
+        _error = 'Could not load mandi prices. Please check your internet and try again.';
       });
     }
   }
