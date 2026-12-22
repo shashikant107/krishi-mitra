@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 
 class LandCalculatorPage extends StatefulWidget {
   const LandCalculatorPage({super.key});
@@ -43,7 +44,7 @@ class _LandCalculatorPageState extends State<LandCalculatorPage> {
     final sqft = _squareFeet;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Land Calculator'),
+        title: Text(tr('Land Calculator')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
       ),
