@@ -6,6 +6,7 @@ import 'farmer_ledger.dart';
 import 'land_calculator.dart';
 import 'crop_manager.dart';
 import 'crop_profit.dart';
+import 'weather_page.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -135,6 +136,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Crop Profit') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const CropProfitPage()),
+                      );
+                    } else if (tool['name'] == 'Weather') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const WeatherPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
