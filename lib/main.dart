@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'farmer_ledger.dart';
+import 'land_calculator.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -120,6 +121,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Farmer Ledger') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const FarmerLedgerPage()),
+                      );
+                    } else if (tool['name'] == 'Land Calculator') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const LandCalculatorPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
