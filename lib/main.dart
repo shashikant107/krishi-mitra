@@ -202,8 +202,8 @@ class HomeScreen extends StatelessWidget {
               },
             ),
             const SizedBox(height: 20),
-            const Center(
-              child: Text(tr('Made for Indian Farmers 🌱'), style: TextStyle(color: Colors.black54)),
+            Center(
+              child: Text(tr('Made for Indian Farmers 🌱'), style: const TextStyle(color: Colors.black54)),
             ),
           ],
         ),
