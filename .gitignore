@@ -50,3 +50,8 @@ app.*.map.json
 # Android release signing files (never commit private keys)
 /android/key.properties
 /android/app/*.jks
+
+# Environment files (keep real secrets out of Git)
+.env
+.env.*
+!.env.example
