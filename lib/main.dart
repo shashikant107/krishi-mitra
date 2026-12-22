@@ -86,7 +86,13 @@ class HomeScreen extends StatelessWidget {
             ),
             icon: const Icon(Icons.backup_outlined),
           ),
-          IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_outlined)),
+          IconButton(
+            tooltip: tr('Farm task planner'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const FarmToolkitPage()),
+            ),
+            icon: const Icon(Icons.notifications_outlined),
+          ),
         ],
       ),
       body: SingleChildScrollView(
@@ -119,8 +125,8 @@ class HomeScreen extends StatelessWidget {
                     ],
                   ),
                   SizedBox(height: 12),
-                  Text('--°C', style: TextStyle(color: Colors.white, fontSize: 38, fontWeight: FontWeight.bold)),
-                  Text(tr('Weather updates coming soon'), style: TextStyle(color: Colors.white70)),
+                  Text(tr('Open full forecast'), style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.bold)),
+                  Text(tr('Search your city for weather and rain alerts'), style: TextStyle(color: Colors.white70)),
                 ],
               ),
             ),
