@@ -89,7 +89,7 @@ class HomeScreen extends StatelessWidget {
               style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 5),
-            const Text(tr('Your smart farming partner'), style: TextStyle(color: Colors.black54)),
+            Text(tr('Your smart farming partner'), style: TextStyle(color: Colors.black54)),
             const SizedBox(height: 20),
             Container(
               width: double.infinity,
@@ -115,7 +115,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 25),
-            const Text(tr('Farming Tools'), style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
+            Text(tr('Farming Tools'), style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
             const SizedBox(height: 14),
             GridView.builder(
               shrinkWrap: true,
