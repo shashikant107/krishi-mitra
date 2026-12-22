@@ -11,6 +11,7 @@ import 'market_prices.dart';
 import 'work_history.dart';
 import 'farmer_profiles.dart';
 import 'farmer_name_input.dart';
+import 'farmer_reports.dart';
 
 void main() {
   runApp(const KrishiMitraApp());
@@ -47,6 +48,7 @@ class HomeScreen extends StatelessWidget {
     {'name': 'Weather', 'icon': Icons.cloud, 'color': Color(0xFFE6F2FA)},
     {'name': 'Market Prices', 'icon': Icons.store, 'color': Color(0xFFFFF0D9)},
     {'name': 'Farmer Profiles', 'icon': Icons.person_search, 'color': Color(0xFFE5F3E7)},
+    {'name': 'Farmer Reports', 'icon': Icons.assessment, 'color': Color(0xFFE8EFFB)},
   ];
 
   @override
@@ -157,6 +159,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Farmer Profiles') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const FarmerProfilesPage()),
+                      );
+                    } else if (tool['name'] == 'Farmer Reports') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const FarmerReportsPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
