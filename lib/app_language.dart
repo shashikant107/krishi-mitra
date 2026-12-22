@@ -123,7 +123,6 @@ String tr(String english) {
     'Restore backup':'ಬ್ಯಾಕಪ್ ಮರುಸ್ಥಾಪಿಸಿ',
     'Import a Krishi Mitra JSON backup file.':'ಕೃಷಿ ಮಿತ್ರ JSON ಬ್ಯಾಕಪ್ ಫೈಲ್ ಆಮದು ಮಾಡಿ.',
     'Important: Restoring replaces current app records. Keep your backup file private because it may contain farmer names and phone numbers.':'ಮುಖ್ಯ: ಮರುಸ್ಥಾಪಿಸುವುದರಿಂದ ಪ್ರಸ್ತುತ ದಾಖಲೆಗಳು ಬದಲಾಗುತ್ತವೆ. ಬ್ಯಾಕಪ್‌ನಲ್ಲಿ ರೈತರ ಹೆಸರು ಮತ್ತು ಫೋನ್ ಸಂಖ್ಯೆ ಇರಬಹುದು; ಅದನ್ನು ಖಾಸಗಿಯಾಗಿ ಇಡಿ.',
-    'Backup failed':'ಬ್ಯಾಕಪ್ ವಿಫಲವಾಗಿದೆ'
   };
   return kannada[english] ?? english;
 }
