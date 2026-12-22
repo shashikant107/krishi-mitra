@@ -35,7 +35,8 @@ class _CropGuidancePageState extends State<CropGuidancePage> {
 
   @override
   Widget build(BuildContext context) {
-    final crops = ['All crops', ...{for (final item in _guides) item['crop']!}.toList()..sort()];
+    final cropNames = _guides.map((item) => item['crop']!).toSet().toList()..sort();
+    final crops = ['All crops', ...cropNames];
     final query = _search.text.trim().toLowerCase();
     final results = _guides.where((item) {
       final cropMatch = _crop == 'All crops' || item['crop'] == _crop;
