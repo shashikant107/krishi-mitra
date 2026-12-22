@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 
 class CropProfitPage extends StatefulWidget {
   const CropProfitPage({super.key});
@@ -72,7 +73,7 @@ class _CropProfitPageState extends State<CropProfitPage> {
     final isProfit = _profit >= 0;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Crop Profit Calculator'),
+        title: Text(tr('Crop Profit Calculator')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
       ),
