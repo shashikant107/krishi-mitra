@@ -72,7 +72,7 @@ class _FarmerProfilesPageState extends State<FarmerProfilesPage> {
                   const SizedBox(height: 16),
                   TextFormField(controller: name, textCapitalization: TextCapitalization.words, decoration: const InputDecoration(labelText: 'Farmer name *', prefixIcon: Icon(Icons.person_outline), border: OutlineInputBorder()), validator: (v) => v == null || v.trim().isEmpty ? 'Enter farmer name' : null),
                   const SizedBox(height: 12),
-                  TextFormField(controller: phone, keyboardType: TextInputType.phone, maxLength: 10, decoration: const InputDecoration(labelText: 'Mobile number', prefixIcon: Icon(Icons.phone_outlined), border: OutlineInputBorder(), counterText: ''), validator: (v) { final p = v?.trim() ?? ''; return p.isNotEmpty && !RegExp(r'^\\d{10}$').hasMatch(p) ? 'Enter a valid 10-digit mobile number' : null; }),
+                  TextFormField(controller: phone, keyboardType: TextInputType.phone, maxLength: 10, decoration: const InputDecoration(labelText: 'Mobile number', prefixIcon: Icon(Icons.phone_outlined), border: OutlineInputBorder(), counterText: ''), validator: (v) { final p = v?.trim() ?? ''; return p.isNotEmpty && !(p.length == 10 && p.codeUnits.every((c) => c >= 48 && c <= 57)) ? 'Enter a valid 10-digit mobile number' : null; }),
                   const SizedBox(height: 12),
                   TextFormField(controller: village, textCapitalization: TextCapitalization.words, decoration: const InputDecoration(labelText: 'Village', prefixIcon: Icon(Icons.location_city_outlined), border: OutlineInputBorder())),
                   const SizedBox(height: 12),
