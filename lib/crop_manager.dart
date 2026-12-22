@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CropManagerPage extends StatefulWidget {
@@ -109,7 +110,7 @@ class _CropManagerPageState extends State<CropManagerPage> {
             ),
           ),
           actions: [
-            TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Cancel')),
+            TextButton(onPressed: () => Navigator.pop(dialogContext), child: Text(tr('Cancel'))),
             FilledButton(
               onPressed: () {
                 if (!formKey.currentState!.validate()) return;
@@ -154,7 +155,7 @@ class _CropManagerPageState extends State<CropManagerPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Crop Manager'),
+        title: Text(tr('Crop Manager')),
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
       ),
@@ -163,7 +164,7 @@ class _CropManagerPageState extends State<CropManagerPage> {
         backgroundColor: const Color(0xFF176B3A),
         foregroundColor: Colors.white,
         icon: const Icon(Icons.add),
-        label: const Text('Add crop'),
+        label: Text(tr('Add crop')),
       ),
       body: _loading
           ? const Center(child: CircularProgressIndicator())
