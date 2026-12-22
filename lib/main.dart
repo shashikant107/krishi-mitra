@@ -13,6 +13,7 @@ import 'farmer_profiles.dart';
 import 'farmer_name_input.dart';
 import 'farmer_reports.dart';
 import 'app_language.dart';
+import 'backup_restore.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -75,6 +76,13 @@ class HomeScreen extends StatelessWidget {
             tooltip: tr('Select Language'),
             onPressed: () => showLanguagePicker(context),
             icon: const Icon(Icons.language),
+          ),
+          IconButton(
+            tooltip: tr('Backup & Restore'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute(builder: (_) => const BackupRestorePage()),
+            ),
+            icon: const Icon(Icons.backup_outlined),
           ),
           IconButton(onPressed: () {}, icon: const Icon(Icons.notifications_outlined)),
         ],
