@@ -102,11 +102,8 @@ String tr(String english) {
     'Market results':'ಮಾರುಕಟ್ಟೆ ಫಲಿತಾಂಶಗಳು',
     'Rates per quintal':'ಪ್ರತಿ ಕ್ವಿಂಟಾಲ್ ದರಗಳು',
     'TOTAL TRACTOR WORK':'ಒಟ್ಟು ಟ್ರ್ಯಾಕ್ಟರ್ ಕೆಲಸ',
-    'Saved jobs':'ಉಳಿಸಿದ ಕೆಲಸಗಳು',
-    'No work history yet':'ಇನ್ನೂ ಕೆಲಸದ ಇತಿಹಾಸವಿಲ್ಲ',
     'Save a tractor job in Tractor Calculator and it will appear here.':'ಟ್ರ್ಯಾಕ್ಟರ್ ಲೆಕ್ಕಾಚಾರದಲ್ಲಿ ಕೆಲಸವನ್ನು ಉಳಿಸಿದರೆ ಅದು ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.',
     'Choose a farmer':'ರೈತರನ್ನು ಆಯ್ಕೆಮಾಡಿ',
-    'OUTSTANDING BALANCE':'ಬಾಕಿ ಮೊತ್ತ',
     'Due after subtracting payments':'ಪಾವತಿಗಳನ್ನು ಕಡಿತಗೊಳಿಸಿದ ನಂತರದ ಬಾಕಿ',
     'No transactions recorded for this farmer yet.':'ಈ ರೈತರಿಗಾಗಿ ಇನ್ನೂ ಯಾವುದೇ ವಹಿವಾಟು ದಾಖಲಾಗಿಲ್ಲ.'
   };
