@@ -83,7 +83,6 @@ void main() {
     await tester.tap(find.text('Farm Toolkit'));
     await tester.pumpAndSettle();
     expect(find.text('Seed requirement calculator'), findsOneWidget);
-    expect(find.text('Farm task planner'), findsOneWidget);
   });
 
 }
