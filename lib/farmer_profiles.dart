@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'app_language.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FarmerProfilesPage extends StatefulWidget {
@@ -120,8 +121,8 @@ class _FarmerProfilesPageState extends State<FarmerProfilesPage> {
         title: const Text('Delete farmer?'),
         content: Text('Delete ' + (farmer['name']?.toString() ?? 'this farmer') + ' from your farmer profiles?'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: const Text('Delete')),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(tr('Cancel'))),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(tr('Delete'))),
         ],
       ),
     );
@@ -142,8 +143,8 @@ class _FarmerProfilesPageState extends State<FarmerProfilesPage> {
   Widget build(BuildContext context) {
     final visible = _filteredFarmers;
     return Scaffold(
-      appBar: AppBar(title: const Text('Farmer Profiles'), backgroundColor: const Color(0xFF176B3A), foregroundColor: Colors.white),
-      floatingActionButton: FloatingActionButton.extended(onPressed: () => _showFarmerForm(), backgroundColor: const Color(0xFF176B3A), foregroundColor: Colors.white, icon: const Icon(Icons.person_add_alt_1), label: const Text('Add farmer')),
+      appBar: AppBar(title: Text(tr('Farmer Profiles')), backgroundColor: const Color(0xFF176B3A), foregroundColor: Colors.white),
+      floatingActionButton: FloatingActionButton.extended(onPressed: () => _showFarmerForm(), backgroundColor: const Color(0xFF176B3A), foregroundColor: Colors.white, icon: const Icon(Icons.person_add_alt_1), label: Text(tr('Add farmer'))),
       body: Column(
         children: [
           Padding(
@@ -186,7 +187,7 @@ class _FarmerProfilesPageState extends State<FarmerProfilesPage> {
                                   if (action == 'edit') _showFarmerForm(existing: farmer, index: index);
                                   if (action == 'delete') _deleteFarmer(index);
                                 },
-                                itemBuilder: (_) => const [PopupMenuItem(value: 'edit', child: Text('Edit')), PopupMenuItem(value: 'delete', child: Text('Delete'))],
+                                itemBuilder: (_) => const [PopupMenuItem(value: 'edit', child: Text('Edit')), PopupMenuItem(value: 'delete', child: Text(tr('Delete')))],
                               ),
                             ),
                           );
