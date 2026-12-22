@@ -28,6 +28,8 @@ String tr(String english) {
     'Market Prices':'ಮಾರುಕಟ್ಟೆ ಬೆಲೆಗಳು',
     'Farmer Profiles':'ರೈತರ ವಿವರಗಳು',
     'Farmer Reports':'ರೈತರ ವರದಿಗಳು',
+    'Farm Toolkit':'ಕೃಷಿ ಉಪಕರಣಗಳ ಸಂಗ್ರಹ',
+    'Farm task planner':'ಕೃಷಿ ಕಾರ್ಯ ಯೋಜಕ',
     'Weather & Rain Alerts':'ಹವಾಮಾನ ಮತ್ತು ಮಳೆ ಎಚ್ಚರಿಕೆ',
     'Crop Profit Calculator':'ಬೆಳೆ ಲಾಭ ಲೆಕ್ಕಾಚಾರ',
     'Farmer-wise Reports':'ರೈತವಾರು ವರದಿಗಳು',
