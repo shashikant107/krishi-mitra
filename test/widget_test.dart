@@ -48,4 +48,14 @@ void main() {
     expect(find.text('Ramesh'), findsOneWidget);
     expect(find.text('₹1200.00'), findsNWidgets(2));
   });
+  testWidgets('Crop manager opens from dashboard', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.ensureVisible(find.text('Crop Manager'));
+    await tester.tap(find.text('Crop Manager'));
+    await tester.pumpAndSettle();
+    expect(find.text('No crops added yet'), findsOneWidget);
+    expect(find.text('Add your first crop'), findsOneWidget);
+  });
+
 }
