@@ -26,7 +26,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
       final prefs = await SharedPreferences.getInstance();
       final data = <String, dynamic>{};
       for (final key in prefs.getKeys()) {
-        if (key.startsWith('sb-') || key == 'krushi_mitra_cloud_last_sync') continue;
+        if (key.startsWith('sb-') || key.startsWith('krushi_mitra_account_data_') || key == 'krushi_mitra_active_account_id') continue;
         final value = prefs.get(key);
         if (value is String || value is bool || value is int || value is double || value is List<String>) data[key] = value;
       }
@@ -66,7 +66,7 @@ class _BackupRestorePageState extends State<BackupRestorePage> {
       final prefs = await SharedPreferences.getInstance();
       // Keep the Supabase login session while restoring farmer records.
       for (final key in prefs.getKeys()) {
-        if (!key.startsWith('sb-') && key != 'krushi_mitra_cloud_last_sync') await prefs.remove(key);
+        if (!key.startsWith('sb-') && !key.startsWith('krushi_mitra_account_data_') && key != 'krushi_mitra_active_account_id' && key != 'krushi_mitra_cloud_last_sync') await prefs.remove(key);
       }
       for (final entry in values.entries) {
         final value = entry.value;
