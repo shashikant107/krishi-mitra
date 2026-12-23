@@ -307,8 +307,7 @@ class _RemindersPageState extends State<RemindersPage> {
                 title: Text(item['title']?.toString() ?? '',
                     style: TextStyle(fontWeight: FontWeight.bold,
                         decoration: done ? TextDecoration.lineThrough : null)),
-                subtitle: Text('${tr(item['category']?.toString() ?? 'Custom')} • ${_dateText(date)}
-${tr(done ? 'Completed' : overdue ? 'Overdue' : 'Due')}',
+                subtitle: Text('${tr(item['category']?.toString() ?? 'Custom')} • ${_dateText(date)}\n${tr(done ? 'Completed' : overdue ? 'Overdue' : 'Due')}',
                     style: TextStyle(color: overdue ? Colors.red : Colors.black54)),
                 isThreeLine: true,
                 trailing: IconButton(
