@@ -1,20 +1,115 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-class AuthGate extends StatelessWidget {
+const _accountPrefix = 'krushi_mitra_account_data_';
+const _activeAccountKey = 'krushi_mitra_active_account_id';
+const _syncKey = 'krushi_mitra_cloud_last_sync';
+
+class AuthGate extends StatefulWidget {
   final Widget home;
   const AuthGate({super.key, required this.home});
   @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  late final StreamSubscription<AuthState> _subscription;
+  String? _activeAccount;
+  String? _switchingAccount;
+  bool _switching = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _subscription = Supabase.instance.client.auth.onAuthStateChange.listen((state) {
+      final id = state.session?.user.id;
+      if (id != null) _activateAccount(id);
+    });
+    final id = Supabase.instance.client.auth.currentUser?.id;
+    if (id != null) _activateAccount(id);
+  }
+
+  Future<void> _activateAccount(String userId) async {
+    if (_activeAccount == userId || _switchingAccount == userId) return;
+    _switchingAccount = userId;
+    if (mounted) setState(() => _switching = true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final previousId = prefs.getString(_activeAccountKey);
+      if (previousId != null && previousId != userId) {
+        await _saveAccountData(prefs, previousId);
+        for (final key in prefs.getKeys()) {
+          if (!key.startsWith('sb-') &&
+              !key.startsWith(_accountPrefix) &&
+              key != _activeAccountKey) {
+            await prefs.remove(key);
+          }
+        }
+        await _loadAccountData(prefs, userId);
+      } else if (previousId == null) {
+        // First login after this update: preserve existing local records
+        // by assigning them to the first account that signs in.
+        await _saveAccountData(prefs, userId);
+      } else {
+        await _loadAccountData(prefs, userId);
+      }
+      await prefs.setString(_activeAccountKey, userId);
+      _activeAccount = userId;
+    } catch (_) {
+      // Keep the login flow usable; never delete data if account switching fails.
+    } finally {
+      _switchingAccount = null;
+      if (mounted) setState(() => _switching = false);
+    }
+  }
+
+  Future<void> _saveAccountData(SharedPreferences prefs, String userId) async {
+    final data = <String, dynamic>{};
+    for (final key in prefs.getKeys()) {
+      if (key.startsWith('sb-') ||
+          key.startsWith(_accountPrefix) ||
+          key == _activeAccountKey) continue;
+      final value = prefs.get(key);
+      if (value is String || value is bool || value is int ||
+          value is double || value is List<String>) {
+        data[key] = value;
+      }
+    }
+    await prefs.setString('$_accountPrefix$userId', jsonEncode(data));
+  }
+
+  Future<void> _loadAccountData(SharedPreferences prefs, String userId) async {
+    final encoded = prefs.getString('$_accountPrefix$userId');
+    if (encoded == null) return; // New account starts with empty local records.
+    final data = jsonDecode(encoded) as Map<String, dynamic>;
+    for (final entry in data.entries) {
+      final value = entry.value;
+      if (value is String) await prefs.setString(entry.key, value);
+      else if (value is bool) await prefs.setBool(entry.key, value);
+      else if (value is int) await prefs.setInt(entry.key, value);
+      else if (value is double) await prefs.setDouble(entry.key, value);
+      else if (value is List) {
+        await prefs.setStringList(entry.key, value.map((item) => item.toString()).toList());
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _subscription.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final client = Supabase.instance.client;
-    return StreamBuilder<AuthState>(
-      stream: client.auth.onAuthStateChange,
-      initialData: AuthState(AuthChangeEvent.initialSession, client.auth.currentSession),
-      builder: (context, snapshot) {
-        final session = snapshot.data?.session ?? client.auth.currentSession;
-        return session == null ? const LoginPage() : home;
-      },
-    );
+    final session = Supabase.instance.client.auth.currentSession;
+    if (session == null) return const LoginPage();
+    if (_switching || _activeAccount != session.user.id) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return widget.home;
   }
 }
 
