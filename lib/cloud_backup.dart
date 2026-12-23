@@ -26,10 +26,9 @@ class _CloudBackupPageState extends State<CloudBackupPage> {
 
   Future<void> _init() async {
     try {
-      if (!_supabaseReady) {
-        await Supabase.initialize(url: _url, anonKey: _key);
-        _supabaseReady = true;
-      }
+      // Supabase is initialized once at app startup in main.dart.
+      Supabase.instance.client;
+      _supabaseReady = true;
       final prefs = await SharedPreferences.getInstance();
       if (mounted) setState(() {
         _loading = false;
