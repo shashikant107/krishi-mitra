@@ -103,6 +103,7 @@ void main() {
     await tester.tap(find.text('Government Schemes & Services'));
     await tester.pumpAndSettle();
     expect(find.text('PM-KISAN Samman Nidhi'), findsOneWidget);
+    await tester.ensureVisible(find.text('Documents checklist'));
     expect(find.text('Documents checklist'), findsOneWidget);
   });
 
