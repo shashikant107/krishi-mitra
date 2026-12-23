@@ -124,8 +124,8 @@ class _FarmToolkitPageState extends State<FarmToolkitPage> {
             secondary: IconButton(icon: const Icon(Icons.delete_outline), onPressed: () async { setState(() => tasks.removeAt(entry.key)); await saveTasks(); })));
         }),
         const SizedBox(height: 10),
-        const Text('Task dates are saved on this phone. Background push notifications are not enabled in this version.',
-          style: TextStyle(color: Colors.black54, fontSize: 12))
+        Text(tr('Task dates are saved on this phone. For scheduled alerts, use Reminders & Notifications.'),
+          style: const TextStyle(color: Colors.black54, fontSize: 12))
       ])
     );
   }
