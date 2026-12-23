@@ -5,7 +5,7 @@ import 'package:krishi_mitra/main.dart';
 
 void main() {
   testWidgets('Krishi Mitra home screen loads', (tester) async {
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
 
     expect(find.text('KRISHI MITRA'), findsOneWidget);
     expect(find.text('Farming Tools'), findsOneWidget);
@@ -14,7 +14,7 @@ void main() {
 
   testWidgets('Tractor calculator calculates and displays total', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
 
     await tester.tap(find.text('Tractor Calculator'));
     await tester.pumpAndSettle();
@@ -31,7 +31,7 @@ void main() {
 
   testWidgets('Farmer ledger saves a due entry', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
 
     await tester.ensureVisible(find.text('Farmer Ledger'));
     await tester.tap(find.text('Farmer Ledger'));
@@ -50,7 +50,7 @@ void main() {
   });
   testWidgets('Crop manager opens from dashboard', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
     await tester.ensureVisible(find.text('Crop Manager'));
     await tester.tap(find.text('Crop Manager'));
     await tester.pumpAndSettle();
@@ -60,7 +60,7 @@ void main() {
 
   testWidgets('Crop profit calculator calculates estimated profit', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
 
     await tester.ensureVisible(find.text('Crop Profit'));
     await tester.tap(find.text('Crop Profit'));
@@ -78,7 +78,7 @@ void main() {
   });
   testWidgets('Farm Toolkit opens from dashboard', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
     await tester.ensureVisible(find.text('Farm Toolkit'));
     await tester.tap(find.text('Farm Toolkit'));
     await tester.pumpAndSettle();
@@ -87,7 +87,7 @@ void main() {
 
   testWidgets('Crop Guidance opens and shows common crop issues', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
     await tester.ensureVisible(find.text('Crop Guidance'));
     await tester.tap(find.text('Crop Guidance'));
     await tester.pumpAndSettle();
@@ -98,7 +98,7 @@ void main() {
 
   testWidgets('Government schemes page opens from dashboard', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
     await tester.ensureVisible(find.text('Government Schemes & Services'));
     await tester.tap(find.text('Government Schemes & Services'));
     await tester.pumpAndSettle();
@@ -107,7 +107,7 @@ void main() {
 
   testWidgets('Farmer land records can be added', (tester) async {
     SharedPreferences.setMockInitialValues({});
-    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.pumpWidget(const KrishiMitraApp(testMode: true));
     await tester.ensureVisible(find.text('Farmer Land Records'));
     await tester.tap(find.text('Farmer Land Records'));
     await tester.pumpAndSettle();
