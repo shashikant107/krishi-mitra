@@ -17,6 +17,7 @@ import 'backup_restore.dart';
 import 'farm_toolkit.dart';
 import 'crop_guidance.dart';
 import 'farmer_land_records.dart';
+import 'reminders_page.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -62,6 +63,7 @@ class HomeScreen extends StatelessWidget {
     {'name': 'Farm Toolkit', 'icon': Icons.calculate_outlined, 'color': Color(0xFFE5F3E7)},
     {'name': 'Crop Guidance', 'icon': Icons.eco_outlined, 'color': Color(0xFFE5F3E7)},
     {'name': 'Farmer Land Records', 'icon': Icons.map_outlined, 'color': Color(0xFFE8EFFB)},
+    {'name': 'Reminders & Notifications', 'icon': Icons.notifications_active_outlined, 'color': Color(0xFFFFF0D9)},
   ];
 
   @override
@@ -91,9 +93,9 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.backup_outlined),
           ),
           IconButton(
-            tooltip: tr('Farm task planner'),
+            tooltip: tr('Reminders'),
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const FarmToolkitPage()),
+              MaterialPageRoute(builder: (_) => const RemindersPage()),
             ),
             icon: const Icon(Icons.notifications_outlined),
           ),
@@ -203,6 +205,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Farm Toolkit') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const FarmToolkitPage()),
+                      );
+                    } else if (tool['name'] == 'Reminders & Notifications') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const RemindersPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
