@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#176b3a">
+<title>Krushi Mitra — Farming tools in one app</title>
+<meta name="description" content="Krushi Mitra helps farmers manage farmer records, land calculations, crop guidance, market information and backups. Kannada and English support.">
+<style>
+:root{--green:#176b3a;--dark:#123321;--light:#f2f8f2;--gold:#f2c14e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#193326;background:#fff;line-height:1.6}
+header{background:linear-gradient(135deg,#124b2c,#21864a);color:#fff;padding:22px max(20px,calc((100% - 1080px)/2))}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:1.25rem;font-weight:800}.lang button{border:1px solid #ffffff88;background:transparent;color:white;border-radius:20px;padding:7px 12px}
+.hero{max-width:1080px;margin:auto;padding:66px 20px 72px;display:grid;grid-template-columns:1.4fr .8fr;gap:30px;align-items:center}
+h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:10px 0 18px}.hero p{font-size:1.1rem;color:#e7f4e9;max-width:650px}
+.cta{display:inline-block;background:var(--gold);color:#193326;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:12px;margin:14px 8px 0 0}
+.note{font-size:.9rem;color:#e4f1e7}.emblem{font-size:7rem;text-align:center;background:#ffffff18;border:1px solid #ffffff40;border-radius:32px;padding:25px}
+main{max-width:1080px;margin:auto;padding:46px 20px}h2{font-size:2rem;color:var(--dark)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}.card{background:var(--light);padding:20px;border-radius:18px;border:1px solid #e0eee2}.card b{display:block;font-size:1.1rem;margin-bottom:6px}.how{counter-reset:step}.how .card{background:white}.footer{background:#123321;color:#eaf5ec;padding:28px 20px;text-align:center}.muted{color:#587063}.small{font-size:.9rem}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding-top:42px}.emblem{font-size:5rem}.brand{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<header><nav><div class="brand">🚜 Krushi Mitra</div><div class="lang"><button onclick="setLang('en')">English</button> <button onclick="setLang('kn')">ಕನ್ನಡ</button></div></nav>
+<section class="hero"><div>
+<div id="eyebrow">A helping hand for farmers</div>
+<h1 id="headline">Farming tools in one simple app.</h1>
+<p id="intro">Manage farmer records, calculate land, explore crop guidance and keep your farm information organised with Krushi Mitra.</p>
+<a class="cta" href="https://github.com/shashikant107/krishi-mitra/releases/latest/download/krushi-mitra.apk" id="download">Download Krushi Mitra for Android</a>
+<p class="note" id="downloadnote">Free Android download. Only install APKs downloaded from this official project page.</p>
+</div><div class="emblem" aria-label="Tractor">🚜🌱</div></section></header>
+<main>
+<h2 id="featuresTitle">Made for everyday farming work</h2>
+<div class="grid">
+<div class="card"><b>👨‍🌾 Farmer records</b><span id="f1">Keep farmer profiles and related records organised.</span></div>
+<div class="card"><b>📐 Land calculator</b><span id="f2">Work with land measurements and calculations.</span></div>
+<div class="card"><b>🌾 Crop guidance</b><span id="f3">Find crop-related guidance and useful farm tools.</span></div>
+<div class="card"><b>📊 Reports</b><span id="f4">Review your existing farmer reports and work history.</span></div>
+<div class="card"><b>☁️ Backup & sync</b><span id="f5">Sign in with email to back up and restore your records across devices.</span></div>
+<div class="card"><b>🌐 Kannada & English</b><span id="f6">Use the app with its Kannada and English language support.</span></div>
+</div>
+<h2 id="howTitle">How to install</h2>
+<div class="grid how">
+<div class="card"><b>1. Download</b><span id="h1">Tap the download button and save the APK file.</span></div>
+<div class="card"><b>2. Open</b><span id="h2">Open the downloaded APK on your Android phone. Allow installation from this source if Android asks.</span></div>
+<div class="card"><b>3. Sign in</b><span id="h3">Open Krushi Mitra and verify your email. Keep your login details private.</span></div>
+</div>
+<p class="muted small" id="safety">Android may show a warning when installing apps outside Google Play. Only install from this official GitHub release. Never share your email verification code.</p>
+<h2 id="privacyTitle">Privacy & support</h2>
+<p id="privacyText">Krushi Mitra stores app information on your device and uses your signed-in account for cloud backup and restore. Read the <a href="privacy.html">Privacy Policy</a> before using cloud features. For help, open the project’s <a href="https://github.com/shashikant107/krishi-mitra">GitHub page</a>.</p>
+</main>
+<footer class="footer">© <span id="year"></span> Krushi Mitra · Built to support farmers</footer>
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+const copy={en:{eyebrow:'A helping hand for farmers',headline:'Farming tools in one simple app.',intro:'Manage farmer records, calculate land, explore crop guidance and keep your farm information organised with Krushi Mitra.',download:'Download Krushi Mitra for Android',downloadnote:'Free Android download. Only install APKs downloaded from this official project page.',featuresTitle:'Made for everyday farming work',f1:'Keep farmer profiles and related records organised.',f2:'Work with land measurements and calculations.',f3:'Find crop-related guidance and useful farm tools.',f4:'Review your existing farmer reports and work history.',f5:'Sign in with email to back up and restore your records across devices.',f6:'Use the app with its Kannada and English language support.',howTitle:'How to install',h1:'Tap the download button and save the APK file.',h2:'Open the downloaded APK on your Android phone. Allow installation from this source if Android asks.',h3:'Open Krushi Mitra and verify your email. Keep your login details private.',safety:'Android may show a warning when installing apps outside Google Play. Only install from this official GitHub release. Never share your email verification code.',privacyTitle:'Privacy & support',privacyText:'Krushi Mitra stores app information on your device and uses your signed-in account for cloud backup and restore. Read the Privacy Policy before using cloud features. For help, open the project’s GitHub page.'},kn:{eyebrow:'ರೈತರಿಗೆ ನೆರವಾಗುವ ನಿಮ್ಮ ಸಂಗಾತಿ',headline:'ಕೃಷಿಗೆ ಬೇಕಾದ ಉಪಕರಣಗಳು ಒಂದೇ ಸರಳ ಆ್ಯಪ್‌ನಲ್ಲಿ.',intro:'ರೈತರ ವಿವರಗಳನ್ನು ನಿರ್ವಹಿಸಿ, ಜಮೀನು ಲೆಕ್ಕ ಹಾಕಿ, ಬೆಳೆ ಮಾರ್ಗದರ್ಶನ ನೋಡಿ ಮತ್ತು ನಿಮ್ಮ ಕೃಷಿ ಮಾಹಿತಿಯನ್ನು ಕ್ರಮಬದ್ಧವಾಗಿ ಇಡಿ.',download:'ಆಂಡ್ರಾಯ್ಡ್‌ಗಾಗಿ ಕೃಷಿ ಮಿತ್ರ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ',downloadnote:'ಉಚಿತ ಆಂಡ್ರಾಯ್ಡ್ ಡೌನ್‌ಲೋಡ್. ಈ ಅಧಿಕೃತ ಪುಟದ APK ಮಾತ್ರ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ.',featuresTitle:'ದೈನಂದಿನ ಕೃಷಿ ಕೆಲಸಗಳಿಗೆ ಸಹಾಯ',f1:'ರೈತರ ಪ್ರೊಫೈಲ್ ಮತ್ತು ಸಂಬಂಧಿತ ದಾಖಲೆಗಳನ್ನು ಕ್ರಮಬದ್ಧವಾಗಿ ಇಡಿ.',f2:'ಜಮೀನಿನ ಅಳತೆ ಮತ್ತು ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ.',f3:'ಬೆಳೆ ಮಾರ್ಗದರ್ಶನ ಮತ್ತು ಕೃಷಿ ಉಪಕರಣಗಳನ್ನು ಬಳಸಿ.',f4:'ರೈತರ ವರದಿ ಮತ್ತು ಕೆಲಸದ ಇತಿಹಾಸ ಪರಿಶೀಲಿಸಿ.',f5:'ಇಮೇಲ್ ಮೂಲಕ ಸೈನ್ ಇನ್ ಮಾಡಿ, ಬೇರೆ ಸಾಧನಗಳಲ್ಲಿ ಬ್ಯಾಕಪ್ ಮತ್ತು ಮರುಸ್ಥಾಪನೆ ಮಾಡಿ.',f6:'ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್ ಭಾಷೆಗಳಲ್ಲಿ ಬಳಸಿ.',howTitle:'ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವ ವಿಧಾನ',h1:'ಡೌನ್‌ಲೋಡ್ ಬಟನ್ ಒತ್ತಿ APK ಫೈಲ್ ಉಳಿಸಿ.',h2:'ನಿಮ್ಮ ಆಂಡ್ರಾಯ್ಡ್ ಫೋನ್‌ನಲ್ಲಿ APK ತೆರೆಯಿರಿ. ಕೇಳಿದರೆ ಈ ಮೂಲದಿಂದ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲು ಅನುಮತಿಸಿ.',h3:'ಕೃಷಿ ಮಿತ್ರ ತೆರೆಯಿರಿ ಮತ್ತು ಇಮೇಲ್ ಪರಿಶೀಲಿಸಿ. ನಿಮ್ಮ ಕೋಡ್ ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.',safety:'Google Play ಹೊರಗಿನಿಂದ ಆ್ಯಪ್ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡುವಾಗ Android ಎಚ್ಚರಿಕೆ ತೋರಿಸಬಹುದು. ಈ ಅಧಿಕೃತ GitHub ಬಿಡುಗಡೆಯಿಂದ ಮಾತ್ರ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಿ. ಪರಿಶೀಲನಾ ಕೋಡ್ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.',privacyTitle:'ಗೌಪ್ಯತೆ ಮತ್ತು ಸಹಾಯ',privacyText:'ಕೃಷಿ ಮಿತ್ರ ಆ್ಯಪ್ ಮಾಹಿತಿಯನ್ನು ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಉಳಿಸುತ್ತದೆ ಮತ್ತು ಕ್ಲೌಡ್ ಬ್ಯಾಕಪ್/ಮರುಸ್ಥಾಪನೆಗಾಗಿ ನಿಮ್ಮ ಸೈನ್ ಇನ್ ಖಾತೆಯನ್ನು ಬಳಸುತ್ತದೆ. ಕ್ಲೌಡ್ ವೈಶಿಷ್ಟ್ಯ ಬಳಸುವ ಮೊದಲು ಗೌಪ್ಯತಾ ನೀತಿ ಓದಿ. ಸಹಾಯಕ್ಕಾಗಿ GitHub ಯೋಜನಾ ಪುಟ ತೆರೆಯಿರಿ.'}};
+function setLang(lang){const c=copy[lang];Object.keys(c).forEach(k=>{const el=document.getElementById(k);if(el){if(k==='privacyText'){el.innerHTML=c[k].replace('Privacy Policy','<a href="privacy.html">ಗೌಪ್ಯತಾ ನೀತಿ</a>').replace('GitHub page','<a href="https://github.com/shashikant107/krishi-mitra">GitHub ಯೋಜನಾ ಪುಟ</a>')}else el.textContent=c[k]}});document.documentElement.lang=lang;}
+</script>
+</body></html>
