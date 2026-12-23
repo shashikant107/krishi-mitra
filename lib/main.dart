@@ -30,7 +30,8 @@ void main() async {
 }
 
 class KrishiMitraApp extends StatelessWidget {
-  const KrishiMitraApp({super.key});
+  final bool testMode;
+  const KrishiMitraApp({super.key, this.testMode = false});
 
   @override
   Widget build(BuildContext context) {
@@ -44,7 +45,7 @@ class KrishiMitraApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF5F8F4),
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF176B3A)),
       ),
-      home: const AuthGate(home: HomeScreen()),
+      home: testMode ? const HomeScreen() : const AuthGate(home: HomeScreen()),
       ),
     );
   }
