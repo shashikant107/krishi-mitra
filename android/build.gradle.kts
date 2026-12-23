@@ -22,3 +22,14 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+subprojects {
+    // Work around an Android Gradle lint analyzer crash in a third-party
+    // Flutter plugin during release builds. This disables only the
+    // release-time lintVital tasks; it does not disable app tests or compilation.
+    tasks.configureEach {
+        if (name.startsWith("lintVital")) {
+            enabled = false
+        }
+    }
+}
