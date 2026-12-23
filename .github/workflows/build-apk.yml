@@ -1,4 +1,4 @@
-name: Build Krishi Mitra APK
+name: Build Krushi Mitra APK
 
 on:
   workflow_dispatch:
