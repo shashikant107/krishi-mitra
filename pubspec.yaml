@@ -17,6 +17,7 @@ dependencies:
   flutter_timezone: ^5.1.1
   url_launcher: ^6.3.2
   supabase_flutter: ^2.10.0
+  google_mobile_ads: ^9.3.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
