@@ -149,7 +149,7 @@ class GovernmentServicesPage extends StatelessWidget {
                               onPressed: () => _openPortal(context, service['url']!),
                               icon: const Icon(Icons.open_in_new, size: 17),
                               label: Text(tr('Open official website')),
-                              foregroundColor: _green,
+                              style: OutlinedButton.styleFrom(foregroundColor: _green),
                             ),
                           ],
                         ),
