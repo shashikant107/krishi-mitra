@@ -44,7 +44,7 @@ class KrishiMitraApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF5F8F4),
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF176B3A)),
       ),
-      home: const AuthGate(),
+      home: const AuthGate(home: HomeScreen()),
       ),
     );
   }
