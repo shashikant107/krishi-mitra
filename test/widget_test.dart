@@ -96,6 +96,16 @@ void main() {
   });
 
 
+  testWidgets('Government schemes page opens from dashboard', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const KrishiMitraApp());
+    await tester.ensureVisible(find.text('Government Schemes & Services'));
+    await tester.tap(find.text('Government Schemes & Services'));
+    await tester.pumpAndSettle();
+    expect(find.text('PM-KISAN Samman Nidhi'), findsOneWidget);
+    expect(find.text('Documents checklist'), findsOneWidget);
+  });
+
   testWidgets('Farmer land records can be added', (tester) async {
     SharedPreferences.setMockInitialValues({});
     await tester.pumpWidget(const KrishiMitraApp());

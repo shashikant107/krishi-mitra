@@ -18,6 +18,7 @@ import 'farm_toolkit.dart';
 import 'crop_guidance.dart';
 import 'farmer_land_records.dart';
 import 'reminders_page.dart';
+import 'government_services.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -64,6 +65,7 @@ class HomeScreen extends StatelessWidget {
     {'name': 'Crop Guidance', 'icon': Icons.eco_outlined, 'color': Color(0xFFE5F3E7)},
     {'name': 'Farmer Land Records', 'icon': Icons.map_outlined, 'color': Color(0xFFE8EFFB)},
     {'name': 'Reminders & Notifications', 'icon': Icons.notifications_active_outlined, 'color': Color(0xFFFFF0D9)},
+    {'name': 'Government Schemes & Services', 'icon': Icons.account_balance_outlined, 'color': Color(0xFFE5F3E7)},
   ];
 
   @override
@@ -209,6 +211,10 @@ class HomeScreen extends StatelessWidget {
                     } else if (tool['name'] == 'Reminders & Notifications') {
                       Navigator.of(context).push(
                         MaterialPageRoute(builder: (_) => const RemindersPage()),
+                      );
+                    } else if (tool['name'] == 'Government Schemes & Services') {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => const GovernmentServicesPage()),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
