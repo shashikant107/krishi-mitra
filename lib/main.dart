@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'auth_gate.dart';
 import 'farmer_ledger.dart';
 import 'land_calculator.dart';
 import 'crop_manager.dart';
@@ -22,6 +24,7 @@ import 'government_services.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(url: 'https://iytpkmugxngbjrwxxbxu.supabase.co', anonKey: 'sb_publishable_WkaSq-VgGYEdfNXW_HxI1g_3DzkOUCe');
   await loadAppLanguage();
   runApp(const KrishiMitraApp());
 }
@@ -41,7 +44,7 @@ class KrishiMitraApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFF5F8F4),
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF176B3A)),
       ),
-      home: const HomeScreen(),
+      home: const AuthGate(),
       ),
     );
   }
@@ -100,6 +103,11 @@ class HomeScreen extends StatelessWidget {
               MaterialPageRoute(builder: (_) => const RemindersPage()),
             ),
             icon: const Icon(Icons.notifications_outlined),
+          ),
+          IconButton(
+            tooltip: 'Sign out',
+            onPressed: () async => Supabase.instance.client.auth.signOut(),
+            icon: const Icon(Icons.logout),
           ),
         ],
       ),
