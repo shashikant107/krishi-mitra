@@ -1,4 +1,4 @@
-name: Build Krushi Mitra Android APK
+name: Build Krushi Mitra Android APK and AAB
 
 on:
   workflow_dispatch:
@@ -32,7 +32,7 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
-            echo "::error::Permanent Android signing secrets are required. Refusing to create an APK signed with the debug key."
+            echo "::error::Permanent Android signing secrets are required. Refusing to create release builds without the permanent upload key."
             exit 1
           fi
           echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/app/upload-keystore.jks
@@ -54,8 +54,17 @@ jobs:
       - name: Build Android APK
         run: flutter build apk --release
 
+      - name: Build Android App Bundle
+        run: flutter build appbundle --release
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: krishi-mitra-apk
+          name: krushi-mitra-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+
+      - name: Upload Google Play AAB
+        uses: actions/upload-artifact@v4
+        with:
+          name: krushi-mitra-aab
+          path: build/app/outputs/bundle/release/app-release.aab
