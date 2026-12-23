@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class AuthGate extends StatelessWidget {
-  const AuthGate({super.key});
+  final Widget home;
+  const AuthGate({super.key, required this.home});
   @override
   Widget build(BuildContext context) {
     final client = Supabase.instance.client;
@@ -11,7 +12,7 @@ class AuthGate extends StatelessWidget {
       initialData: AuthState(AuthChangeEvent.initialSession, client.auth.currentSession),
       builder: (context, snapshot) {
         final session = snapshot.data?.session ?? client.auth.currentSession;
-        return session == null ? const LoginPage() : const HomeScreen();
+        return session == null ? const LoginPage() : home;
       },
     );
   }
