@@ -119,7 +119,7 @@ class _CloudBackupPageState extends State<CloudBackupPage> {
       }
       final prefs = await SharedPreferences.getInstance();
       for (final k in prefs.getKeys()) {
-        if (!k.startsWith('sb-') && k != 'krushi_mitra_cloud_last_sync') await prefs.remove(k);
+        if (!k.startsWith('sb-') && !k.startsWith('krushi_mitra_account_data_') && k != 'krushi_mitra_active_account_id' && k != 'krushi_mitra_cloud_last_sync') await prefs.remove(k);
       }
       final values = Map<String,dynamic>.from(b['data'] as Map);
       for (final e in values.entries) {
