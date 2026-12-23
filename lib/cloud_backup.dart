@@ -73,7 +73,7 @@ class _CloudBackupPageState extends State<CloudBackupPage> {
     final prefs = await SharedPreferences.getInstance();
     final data = <String, dynamic>{};
     for (final k in prefs.getKeys()) {
-      if (k.startsWith('sb-') || k == 'krushi_mitra_cloud_last_sync') continue;
+      if (k.startsWith('sb-') || k.startsWith('krushi_mitra_account_data_') || k == 'krushi_mitra_active_account_id') continue;
       final v = prefs.get(k);
       if (v is String || v is bool || v is int || v is double || v is List<String>) data[k] = v;
     }
