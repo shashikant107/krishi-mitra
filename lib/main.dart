@@ -1,6 +1,8 @@
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
+import 'ads_banner.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_gate.dart';
@@ -24,6 +26,7 @@ import 'government_services.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await MobileAds.instance.initialize();
   await Supabase.initialize(url: 'https://iytpkmugxngbjrwxxbxu.supabase.co', anonKey: 'sb_publishable_WkaSq-VgGYEdfNXW_HxI1g_3DzkOUCe');
   await loadAppLanguage();
   runApp(const KrishiMitraApp());
@@ -255,6 +258,8 @@ class HomeScreen extends StatelessWidget {
               },
             ),
             const SizedBox(height: 20),
+            const Center(child: KrushiMitraBannerAd()),
+            const SizedBox(height: 12),
             Center(
               child: Text(tr('Made for Indian Farmers 🌱'), style: const TextStyle(color: Colors.black54)),
             ),
