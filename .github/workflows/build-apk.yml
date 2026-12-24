@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - admob-banner-test
 
 jobs:
   build:
@@ -18,11 +19,6 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Set up Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
 
       - name: Configure permanent Android signing key
         env:
