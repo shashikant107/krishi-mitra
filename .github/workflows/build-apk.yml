@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - admob-manifest-only-test
 
 jobs:
   build:
