@@ -24,12 +24,134 @@ import 'farmer_land_records.dart';
 import 'reminders_page.dart';
 import 'government_services.dart';
 
-void main() async {
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await MobileAds.instance.initialize();
-  await Supabase.initialize(url: 'https://iytpkmugxngbjrwxxbxu.supabase.co', anonKey: 'sb_publishable_WkaSq-VgGYEdfNXW_HxI1g_3DzkOUCe');
-  await loadAppLanguage();
-  runApp(const KrishiMitraApp());
+  runApp(const KrushiMitraStartup());
+}
+
+/// Shows a visible startup screen instead of closing if initialization fails.
+class KrushiMitraStartup extends StatefulWidget {
+  const KrushiMitraStartup({super.key});
+
+  @override
+  State<KrushiMitraStartup> createState() => _KrushiMitraStartupState();
+}
+
+class _KrushiMitraStartupState extends State<KrushiMitraStartup> {
+  Object? _startupError;
+  bool _loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _initializeApp();
+  }
+
+  Future<void> _initializeApp() async {
+    if (mounted) {
+      setState(() {
+        _loading = true;
+        _startupError = null;
+      });
+    }
+
+    try {
+      // Ads are optional. A Google Mobile Ads initialization problem must
+      // never prevent farmers from opening the app.
+      try {
+        await MobileAds.instance.initialize();
+      } catch (error) {
+        debugPrint('AdMob initialization failed: $error');
+      }
+
+      await Supabase.initialize(
+        url: 'https://iytpkmugxngbjrwxxbxu.supabase.co',
+        anonKey: 'sb_publishable_WkaSq-VgGYEdfNXW_HxI1g_3DzkOUCe',
+      );
+
+      // Keep the default language if saved-language loading fails.
+      try {
+        await loadAppLanguage();
+      } catch (error) {
+        debugPrint('Language loading failed: $error');
+      }
+
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _startupError = null;
+        });
+      }
+    } catch (error, stackTrace) {
+      debugPrint('Krushi Mitra startup failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      if (mounted) {
+        setState(() {
+          _loading = false;
+          _startupError = error;
+        });
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_loading && _startupError == null) {
+      return const KrishiMitraApp();
+    }
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Krushi Mitra',
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF176B3A)),
+      ),
+      home: Scaffold(
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: _loading
+                ? const Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(Icons.agriculture, size: 56, color: Color(0xFF176B3A)),
+                      SizedBox(height: 16),
+                      Text('Krushi Mitra', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold)),
+                      SizedBox(height: 12),
+                      CircularProgressIndicator(),
+                      SizedBox(height: 12),
+                      Text('Starting app…'),
+                    ],
+                  )
+                : Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Icon(Icons.error_outline, size: 52, color: Colors.red),
+                      const SizedBox(height: 12),
+                      const Text('Krushi Mitra could not start',
+                          style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 8),
+                      const Text(
+                        'Please check your internet connection and try again. Your saved data has not been cleared.',
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 8),
+                      SelectableText(
+                        _startupError.toString(),
+                        textAlign: TextAlign.center,
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: _initializeApp,
+                        child: const Text('Try again'),
+                      ),
+                    ],
+                  ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class KrishiMitraApp extends StatelessWidget {
