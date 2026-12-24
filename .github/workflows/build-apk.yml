@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - admob-plugin-only-test
 
 jobs:
   build:
