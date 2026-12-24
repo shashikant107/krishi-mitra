@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - admob-native-isolation
 
 jobs:
   build:
@@ -23,6 +24,7 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          cache: true
 
       - name: Configure permanent Android signing key
         env:
