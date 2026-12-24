@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'ads_banner.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'auth_gate.dart';
@@ -56,14 +55,6 @@ class _KrushiMitraStartupState extends State<KrushiMitraStartup> {
     }
 
     try {
-      // Ads are optional. A Google Mobile Ads initialization problem must
-      // never prevent farmers from opening the app.
-      try {
-        await MobileAds.instance.initialize();
-      } catch (error) {
-        debugPrint('AdMob initialization failed: $error');
-      }
-
       await Supabase.initialize(
         url: 'https://iytpkmugxngbjrwxxbxu.supabase.co',
         anonKey: 'sb_publishable_WkaSq-VgGYEdfNXW_HxI1g_3DzkOUCe',
